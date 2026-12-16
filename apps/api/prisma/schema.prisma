@@ -1,0 +1,86 @@
+// Runtime connects through the libSQL driver adapter (Turso or a local file).
+// The datasource url below is only used by Prisma CLI tooling (generate / migrate diff).
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Module {
+  id          String   @id
+  /// Display number ("MOD 13").
+  order       Int
+  /// Position in navigation (content array order), so a module can be listed out of numeric order.
+  rank        Int      @default(0)
+  title       String
+  description String
+  color       String
+  lessons     Lesson[]
+  translations ModuleTranslation[]
+}
+
+/// Localized module text (non-English locales; English lives on Module).
+model ModuleTranslation {
+  moduleId    String
+  lang        String
+  module      Module @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  title       String
+  description String
+
+  @@id([moduleId, lang])
+}
+
+model Lesson {
+  id         String     @id
+  moduleId   String
+  module     Module     @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  order      Int
+  title      String
+  hook       String
+  difficulty String
+  minutes    Int
+  status     String // "full" | "stub"
+  concepts   String // JSON string[]
+  stepCount  Int
+  thumb      String // JSON Step used for thumbnails
+  data       String // full lesson JSON
+  searchText String // lower-cased title + concepts + captions
+  updatedAt  DateTime   @updatedAt
+  progress   Progress[]
+  translations LessonTranslation[]
+
+  @@index([moduleId, order])
+  @@index([difficulty])
+}
+
+/// Localized lesson (non-English locales): the full lesson JSON with translated text,
+/// falling back to English per field where no translation exists.
+model LessonTranslation {
+  lessonId   String
+  lang       String
+  lesson     Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  title      String
+  hook       String
+  thumb      String // JSON Step
+  data       String // full localized lesson JSON
+  searchText String
+
+  @@id([lessonId, lang])
+}
+
+model Progress {
+  clientId  String
+  lessonId  String
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  lastStep  Int      @default(0)
+  maxStep   Int      @default(0)
+  completed Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+
+  @@id([clientId, lessonId])
+  @@index([clientId])
+}

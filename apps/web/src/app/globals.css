@@ -1,0 +1,283 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+/* Short viewports: phones in landscape, small windows. */
+@custom-variant short (@media (max-height: 560px));
+@custom-variant tall (@media (min-height: 700px));
+/* Desktop sidebar collapsed to an icon rail (state lives on <html data-sidebar>, scoped to the rail only). */
+@custom-variant collapsed {
+  :root[data-sidebar="collapsed"] &:where([data-rail], [data-rail] *) {
+    @slot;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans-ui), var(--font-khmer-ui);
+  --font-mono: var(--font-mono-ui), var(--font-khmer-ui);
+  --font-heading: var(--font-sans-ui), var(--font-khmer-ui);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--fg);
+  --color-accent: var(--accent-bg);
+  --color-hud: var(--accent);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-scene: var(--scene-bg);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-warn: var(--warn);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ── HUD design tokens ─────────────────────────────────────────────
+   Light is a clean "blueprint" variant; dark (default) is the full HUD. */
+:root {
+  --bg: #eef2f6;
+  --panel: #ffffff;
+  --panel-2: #f5f8fb;
+  --line: rgba(14, 42, 70, 0.12);
+  --line-strong: rgba(14, 42, 70, 0.24);
+  --line-faint: rgba(14, 42, 70, 0.045);
+  --fg: #0c1722;
+  --fg-muted: #5a6b7c;
+  --accent: #0284c7;
+  --accent-ink: #ffffff;
+  --good: #0e9f6e;
+  --bad: #dc2f45;
+  --warn: #c47a00;
+  --glow: 0;
+
+  --scene-bg: #f8fafc;
+  --grid: rgba(2, 132, 199, 0.1);
+  --label: #243444;
+  --label-halo: #f8fafc;
+  --outline: rgba(14, 42, 70, 0.5);
+  --sprite-strength: 62%;
+  --c-request: #0284c7;
+  --c-response: #0e9f6e;
+  --c-error: #dc2f45;
+  --c-background: #7b8a99;
+  /* Protocol Explorer packet kinds */
+  --pk-dns: #0284c7;
+  --pk-tcp: #059669;
+  --pk-request: #b45309;
+  --pk-response: #7c3aed;
+  --pk-encrypted: #db2777;
+  --pk-error: #dc2f45;
+
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: var(--panel);
+  --card-foreground: var(--fg);
+  --popover: var(--panel);
+  --popover-foreground: var(--fg);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-ink);
+  --secondary: var(--panel-2);
+  --secondary-foreground: var(--fg);
+  --muted: var(--panel-2);
+  --muted-foreground: var(--fg-muted);
+  --accent-bg: rgba(2, 132, 199, 0.08);
+  --destructive: var(--bad);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--accent);
+  --radius: 0.25rem;
+}
+
+.dark {
+  --bg: #05080d;
+  --panel: #0a1018;
+  --panel-2: #0e1621;
+  --line: rgba(120, 190, 235, 0.13);
+  --line-strong: rgba(120, 200, 245, 0.28);
+  --line-faint: rgba(120, 200, 245, 0.035);
+  --fg: #dbe7f3;
+  --fg-muted: #6c8196;
+  --accent: #38d3ff;
+  --accent-ink: #02121b;
+  --good: #2fe09a;
+  --bad: #ff4d61;
+  --warn: #ffb547;
+  --glow: 1;
+
+  --scene-bg: #060a10;
+  --grid: rgba(56, 211, 255, 0.075);
+  --label: #b4c8db;
+  --label-halo: #060a10;
+  --outline: rgba(140, 205, 240, 0.55);
+  --sprite-strength: 100%;
+  --c-request: #38d3ff;
+  --c-response: #2fe09a;
+  --c-error: #ff4d61;
+  --c-background: #5f7488;
+  --pk-dns: #38bdf8;
+  --pk-tcp: #34d399;
+  --pk-request: #fbbf24;
+  --pk-response: #a78bfa;
+  --pk-encrypted: #f472b6;
+  --pk-error: #f87171;
+
+  --accent-bg: rgba(56, 211, 255, 0.08);
+
+  /* Aliases resolve where declared, so repeat those used by always-dark surfaces (cinema). */
+  --foreground: var(--fg);
+  --muted-foreground: var(--fg-muted);
+  --border: var(--line);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "calt" 0;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ── HUD primitives ──────────────────────────────────────────────── */
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1200px 500px at 50% -120px, var(--accent-bg), transparent 70%),
+    linear-gradient(var(--line-faint) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-faint) 1px, transparent 1px);
+  background-size: auto, 40px 40px, 40px 40px;
+  background-attachment: fixed;
+}
+
+@layer components {
+/* Small uppercase mono readout text. */
+.hud-label {
+  font-family: var(--font-mono-ui), var(--font-khmer-ui), ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.hud-panel {
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+/* Corner brackets drawn around a panel. */
+.hud-frame { position: relative; }
+.hud-frame::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  z-index: 20;
+  --c: var(--accent);
+  --l: 14px;
+  --t: 1.5px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--t) var(--l) no-repeat;
+}
+.hud-frame-hover::after { opacity: 0; transition: opacity 0.2s; }
+.hud-frame-hover:hover::after, .hud-frame-hover:focus-visible::after { opacity: 1; }
+
+/* Status tag: outlined, tinted by --tone. */
+.hud-tag {
+  --tone: var(--fg-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
+  background: color-mix(in srgb, var(--tone) 9%, transparent);
+  color: var(--tone);
+  border-radius: 2px;
+  padding: 0.1rem 0.45rem;
+  font-family: var(--font-mono-ui), var(--font-khmer-ui), ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hud-glow-text { text-shadow: 0 0 calc(var(--glow) * 12px) color-mix(in srgb, currentColor 55%, transparent); }
+}
+
+@keyframes hud-blink { 50% { opacity: 0.25; } }
+.hud-blink { animation: hud-blink 1.4s steps(2, start) infinite; }
+
+/* SVG scene text */
+.scene-label {
+  font-family: var(--font-mono-ui), var(--font-khmer-ui), ui-monospace, monospace;
+  fill: var(--label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  paint-order: stroke;
+  stroke: var(--label-halo);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.dark .scene-sprite {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, currentColor 40%, transparent));
+}
+.dark .scene-dots circle, .dark .scene-dots rect {
+  filter: drop-shadow(0 0 3px currentColor);
+}
+.scene-mini .scene-sprite, .scene-mini .scene-dots * { filter: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-dots { display: none; }
+  .hud-blink { animation: none; }
+}
+
+/* Khmer: no uppercase/letter-spacing (they break the script's stacked glyphs),
+   and a taller line height for subscript consonants and vowel signs. */
+:lang(km) .hud-label,
+:lang(km) .uppercase,
+:lang(km) [class*="tracking-"] {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+:lang(km) body { line-height: 1.7; }
+:lang(km) .leading-tight,
+:lang(km) .leading-none,
+:lang(km) .leading-snug { line-height: 1.5 !important; }
+
+/* Protocol Explorer: flowing dash on the active network path. */
+@keyframes pk-flow { to { stroke-dashoffset: -20; } }
+.pk-flow { animation: pk-flow 0.8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .pk-flow { animation: none; } }
